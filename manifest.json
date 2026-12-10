@@ -1,6 +1,6 @@
 {
   "schema": "v3-kline-full-1",
-  "generatedAt": "2026-12-10T07:18:35+08:00",
+  "generatedAt": "2026-12-10T23:58:47+08:00",
   "source": "xueqiu-v5-kline-before",
   "adjust": "qfq",
   "volumeUnit": "shares",
@@ -16,7 +16,22 @@
     "url": "https://aka.doubaocdn.com/s/Ly8XwnVT5v",
     "fileName": "kline_full_20261209.db.gz"
   },
-  "delta": null,
+  "delta": {
+    "asof": "2026-12-10",
+    "base": "2026-12-09",
+    "codes": 5579,
+    "bars": 5579,
+    "bytes": 113368,
+    "compression": "gzip",
+    "sha256": "6f6fe5a33a050ede37a57c9db0e1b36943b7e5f13c0436b1f3d378341941567f",
+    "url": "https://raw.githubusercontent.com/zjzaq1/v3watch-kline-2026/main/kline_delta_latest.tsv.gz?v=20261210",
+    "fileName": "kline_delta_latest.tsv.gz",
+    "appendCodes": 5579,
+    "appendBars": 5579,
+    "replaceCodes": 0,
+    "replaceBars": 0,
+    "format": "v3-kline-delta-1"
+  },
   "validation": {
     "quickCheck": "ok",
     "invalidPriceRows": 0,
