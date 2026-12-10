@@ -1,0 +1,29 @@
+{
+  "schema": "v3-kline-full-1",
+  "generatedAt": "2026-12-10T07:18:35+08:00",
+  "source": "xueqiu-v5-kline-before",
+  "adjust": "qfq",
+  "volumeUnit": "shares",
+  "db": {
+    "asof": "2026-12-09",
+    "historyFrom": "1990-12-19",
+    "codes": 5582,
+    "bars": 17185578,
+    "bytes": 459864543,
+    "dbBytes": 1324924928,
+    "sha256": "79ba0d4accfac0239b920d79b6f5a7cb574cedc362cd87e6e9d95ddcd4bac50e",
+    "compression": "gzip",
+    "url": "https://aka.doubaocdn.com/s/Ly8XwnVT5v",
+    "fileName": "kline_full_20261209.db.gz"
+  },
+  "delta": null,
+  "validation": {
+    "quickCheck": "ok",
+    "invalidPriceRows": 0,
+    "invalidOhlcRows": 0,
+    "duplicateKeys": 0,
+    "missingCodes": 0,
+    "extraCodes": 0,
+    "latestCloseCheckedAgainst": "tencent-2026-12-09"
+  }
+}
