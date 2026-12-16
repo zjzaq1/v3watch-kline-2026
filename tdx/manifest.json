@@ -1,0 +1,27 @@
+{
+  "schema": "v3-kline-full-1",
+  "generatedAt": "2026-12-16T22:20:51+08:00",
+  "source": "tdx-hsjday-gbbq",
+  "adjust": "qfq",
+  "volumeUnit": "shares",
+  "db": {
+    "asof": "2026-12-16",
+    "historyFrom": "1990-12-19",
+    "codes": 5927,
+    "bars": 18478352,
+    "bytes": 490133466,
+    "dbBytes": 1410863104,
+    "sha256": "179c948579a4352aa5bb4cc933e53e652d2b18c9e8dcd1bcd3af9521c79990c5",
+    "compression": "gzip",
+    "url": "https://aka.doubaocdn.com/s/hWtRm8kkdB",
+    "fileName": "kline_full_20261216_tdx.db.gz"
+  },
+  "delta": null,
+  "validation": {
+    "quickCheck": "ok",
+    "badRows": 0,
+    "masterSha256": "c9b30a762b4e1ad3daddb1797378c67de4812e6c354a59cd36f71dfc0490e4fd",
+    "compatUncompressedSha256": "627473f48988acef230a1dd940201bdd1c42610ad4bb5b787d1c6e85b7fcdc32",
+    "note": "周/月/季/年由前复权日K在App端实时聚合；首份manifest delta为null，后续每日由TDX链路发布累计增量。"
+  }
+}
