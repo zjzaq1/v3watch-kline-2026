@@ -1,6 +1,6 @@
 {
   "schema": "v3-kline-full-1",
-  "generatedAt": "2026-12-16T22:20:51+08:00",
+  "generatedAt": "2026-12-17T19:19:35+08:00",
   "source": "tdx-hsjday-gbbq",
   "adjust": "qfq",
   "volumeUnit": "shares",
@@ -16,12 +16,47 @@
     "url": "https://aka.doubaocdn.com/s/hWtRm8kkdB",
     "fileName": "kline_full_20261216_tdx.db.gz"
   },
-  "delta": null,
+  "delta": {
+    "asof": "2026-12-17",
+    "base": "2026-12-16",
+    "prev": "2026-12-16",
+    "codes": 5577,
+    "bars": 28934,
+    "bytes": 652208,
+    "compression": "gzip",
+    "sha256": "a5fd4d993debc2dca3fa45008177c22b6a9b1d6bcbd4371ac24f5353de2af321",
+    "url": "https://raw.githubusercontent.com/zjzaq1/v3watch-kline-2026/main/tdx/kline_delta_latest.tsv.gz?v=20261217",
+    "fileName": "kline_delta_latest.tsv.gz",
+    "appendCodes": 5571,
+    "appendBars": 5571,
+    "replaceCodes": 6,
+    "replaceBars": 23363,
+    "newCodes": 0,
+    "format": "v3-kline-delta-1",
+    "cumulative": true
+  },
   "validation": {
     "quickCheck": "ok",
     "badRows": 0,
     "masterSha256": "c9b30a762b4e1ad3daddb1797378c67de4812e6c354a59cd36f71dfc0490e4fd",
     "compatUncompressedSha256": "627473f48988acef230a1dd940201bdd1c42610ad4bb5b787d1c6e85b7fcdc32",
-    "note": "周/月/季/年由前复权日K在App端实时聚合；首份manifest delta为null，后续每日由TDX链路发布累计增量。"
+    "note": "周/月/季/年由前复权日K在App端实时聚合；首份manifest delta为null，后续每日由TDX链路发布累计增量。",
+    "dailyAsof": "2026-12-17",
+    "deltaSha256": "a5fd4d993debc2dca3fa45008177c22b6a9b1d6bcbd4371ac24f5353de2af321",
+    "deltaStats": {
+      "appendCodes": 5571,
+      "appendBars": 5571,
+      "replaceCodes": 6,
+      "replaceBars": 23363,
+      "newCodes": 0,
+      "missingInLatest": 0,
+      "totalCodes": 5927,
+      "totalBars": 28934,
+      "firstDate": "1997-07-18",
+      "lastDate": "2026-12-17",
+      "bytes": 652208,
+      "sha256": "a5fd4d993debc2dca3fa45008177c22b6a9b1d6bcbd4371ac24f5353de2af321",
+      "elapsedSec": 145.84
+    }
   }
 }
