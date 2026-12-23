@@ -1,9 +1,9 @@
 {
-  "asof": "2026-12-22",
-  "bytes": 4519402,
-  "sha256": "5b3349ee76e51078529b5e3062b52cb64c0b666850ddf8865f4e4e99a2523441",
+  "asof": "2026-12-23",
+  "bytes": 4476688,
+  "sha256": "6cb7e842439d11b42b874534bb4bbd1323025e09da03a2e1f7ccf7d7ded567e4",
   "url": "https://raw.githubusercontent.com/zjzaq1/v3watch-kline-2026/main/tech_profiles.js",
-  "generatedAt": "2026-12-22T18:47:38+08:00",
-  "stocks": 5419,
+  "generatedAt": "2026-12-23T18:54:17+08:00",
+  "stocks": 5418,
   "note": "技术面2.0档案：状态/5日分位/生存概率/筹码近似；与全历史K线库同一数据日"
 }
