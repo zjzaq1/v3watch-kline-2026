@@ -41,9 +41,15 @@ jobs:
           }
           day = (os.environ.get("INPUT_DATE") or "").strip()
           if not day:
-              files = sorted(glob.glob("relay/trigger_*.json"))
-              if files:
-                  day = str(json.load(open(files[-1], encoding="utf-8")).get("date") or "").strip()
+              trigs = []
+              for tf in glob.glob("relay/trigger_*.json"):
+                  try:
+                      td = json.load(open(tf, encoding="utf-8"))
+                      trigs.append((str(td.get("nonce") or ""), str(td.get("date") or "").strip()))
+                  except Exception:
+                      pass
+              if trigs:
+                  day = max(trigs)[1]
           ack = {"date": day, "ok": False, "runner": os.environ.get("RUNNER_NAME", ""), "at": datetime.datetime.utcnow().isoformat() + "Z"}
           try:
               if len(day) != 8 or not day.isdigit():
