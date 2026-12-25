@@ -1,0 +1,112 @@
+name: ths-reasons-relay
+
+on:
+  push:
+    paths:
+      - 'relay/trigger_*.json'
+  workflow_dispatch:
+    inputs:
+      date:
+        description: '交易日 YYYYMMDD'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ths-reasons-relay
+  cancel-in-progress: false
+
+jobs:
+  relay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Fetch 10jqka limit-up pool
+        env:
+          INPUT_DATE: ${{ inputs.date }}
+        run: |
+          python3 - <<'PY'
+          import datetime, glob, json, os, time, requests
+          API = "https://data.10jqka.com.cn/dataapi/limit_up/limit_up_pool"
+          FIELDS = "199112,10,9001,330323,330324,330325,9002,330329,133971,133970,1968584,3475914,9003,9004"
+          HEADERS = {
+              "User-Agent": "Mozilla/5.0 (Linux; Android 12) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36",
+              "Referer": "https://data.10jqka.com.cn/",
+              "Accept": "application/json,text/plain,*/*",
+          }
+          day = (os.environ.get("INPUT_DATE") or "").strip()
+          if not day:
+              files = sorted(glob.glob("relay/trigger_*.json"))
+              if files:
+                  day = str(json.load(open(files[-1], encoding="utf-8")).get("date") or "").strip()
+          ack = {"date": day, "ok": False, "runner": os.environ.get("RUNNER_NAME", ""), "at": datetime.datetime.utcnow().isoformat() + "Z"}
+          try:
+              if len(day) != 8 or not day.isdigit():
+                  raise RuntimeError(f"bad date: {day!r}")
+              out, page, total = {}, 1, None
+              while page <= 20:
+                  params = {"page": page, "limit": 200, "field": FIELDS, "filter": "HS,GEM2STAR,ST",
+                            "order_field": "330324", "order_type": 0, "date": day}
+                  r = requests.get(API, params=params, headers=HEADERS, timeout=25)
+                  ack["http_status"] = r.status_code
+                  if r.status_code != 200:
+                      raise RuntimeError(f"HTTP {r.status_code}: {r.text[:200]}")
+                  j = r.json()
+                  if j.get("status_code") not in (0, None):
+                      raise RuntimeError(f"status_code={j.get('status_code')} msg={j.get('status_msg')}")
+                  data = j.get("data") or {}
+                  info = data.get("info") or []
+                  pg = data.get("page") or {}
+                  if total is None:
+                      total = pg.get("total")
+                  ack["total"] = total
+                  for x in info:
+                      code = "".join(ch for ch in str(x.get("code") or "") if ch.isdigit())[-6:]
+                      if len(code) != 6:
+                          continue
+                      out[code] = {
+                          "nm": str(x.get("name") or "").strip(),
+                          "rs": str(x.get("reason_type") or "").strip(),
+                          "hd": str(x.get("high_days") or "").strip(),
+                          "pct": x.get("change_rate"),
+                          "lb": x.get("limit_up_type") or "",
+                          "turnover": x.get("turnover_rate"),
+                          "first": str(x.get("first_limit_up_time") or ""),
+                          "last": str(x.get("last_limit_up_time") or ""),
+                          "open_num": x.get("open_num"),
+                      }
+                  if not info or len(info) < 200 or (total is not None and len(out) >= int(total)):
+                      break
+                  page += 1
+              if not out:
+                  raise RuntimeError("empty stocks")
+              payload = {"date": day, "source": "同花顺涨停池", "url": f"{API}?date={day}",
+                         "count": len(out), "stocks": out}
+              with open(f"reasons/ths_raw_{day}.json", "w", encoding="utf-8") as f:
+                  json.dump(payload, f, ensure_ascii=False, indent=2)
+                  f.write("\n")
+              ack.update({"ok": True, "count": len(out), "page": page})
+          except Exception as e:
+              ack["error"] = f"{type(e).__name__}: {e}"
+          with open(f"relay/ack_{day}.json", "w", encoding="utf-8") as f:
+              json.dump(ack, f, ensure_ascii=False, indent=2)
+              f.write("\n")
+          print(json.dumps(ack, ensure_ascii=False))
+          PY
+
+      - name: Commit result
+        run: |
+          git config user.name v3watch-relay
+          git config user.email v3watch-relay@users.noreply.github.com
+          git add relay/ack_*.json reasons/ths_raw_*.json relay/trigger_*.json || true
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "ths reasons relay $(date -u +%F_%H%M%S)"
+            git push origin HEAD:main
+          fi
