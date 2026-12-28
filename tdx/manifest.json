@@ -1,6 +1,6 @@
 {
   "schema": "v3-kline-full-1",
-  "generatedAt": "2026-12-28T18:54:02+08:00",
+  "generatedAt": "2026-12-28T19:10:37+08:00",
   "source": "tdx-hsjday-gbbq",
   "adjust": "qfq",
   "volumeUnit": "shares",
@@ -19,12 +19,12 @@
   "delta": {
     "asof": "2026-12-28",
     "base": "2026-12-16",
-    "prev": "2026-12-25",
+    "prev": "2026-12-28",
     "codes": 5581,
     "bars": 204559,
-    "bytes": 4682382,
+    "bytes": 4682380,
     "compression": "gzip",
-    "sha256": "49971c42df6986fe6f777d85073c17f9b0326a280ba627ace9221deb9157bf9d",
+    "sha256": "e9b9af09f2d95e39560f4d54f723f0a20e2f6f051e9649326a072c7e5f24dc61",
     "url": "https://raw.githubusercontent.com/zjzaq1/v3watch-kline-2026/main/tdx/kline_delta_latest.tsv.gz?v=20261228",
     "fileName": "kline_delta_latest.tsv.gz",
     "appendCodes": 5530,
@@ -42,7 +42,7 @@
     "compatUncompressedSha256": "627473f48988acef230a1dd940201bdd1c42610ad4bb5b787d1c6e85b7fcdc32",
     "note": "周/月/季/年由前复权日K在App端实时聚合；首份manifest delta为null，后续每日由TDX链路发布累计增量。",
     "dailyAsof": "2026-12-28",
-    "deltaSha256": "49971c42df6986fe6f777d85073c17f9b0326a280ba627ace9221deb9157bf9d",
+    "deltaSha256": "e9b9af09f2d95e39560f4d54f723f0a20e2f6f051e9649326a072c7e5f24dc61",
     "deltaStats": {
       "appendCodes": 5530,
       "appendBars": 44197,
@@ -54,9 +54,9 @@
       "totalBars": 204559,
       "firstDate": "1996-09-27",
       "lastDate": "2026-12-28",
-      "bytes": 4682382,
-      "sha256": "49971c42df6986fe6f777d85073c17f9b0326a280ba627ace9221deb9157bf9d",
-      "elapsedSec": 105.18
+      "bytes": 4682380,
+      "sha256": "e9b9af09f2d95e39560f4d54f723f0a20e2f6f051e9649326a072c7e5f24dc61",
+      "elapsedSec": 106.93
     }
   }
 }
