@@ -1,6 +1,6 @@
 {
   "schema": "v3-kline-full-1",
-  "generatedAt": "2026-12-25T18:42:39+08:00",
+  "generatedAt": "2026-12-28T18:43:47+08:00",
   "source": "tencent-snapshot-on-prev-delta",
   "adjust": "qfq",
   "volumeUnit": "shares",
@@ -17,45 +17,46 @@
     "fileName": "kline_full_20261209.db.gz"
   },
   "delta": {
-    "asof": "2026-12-25",
+    "asof": "2026-12-28",
     "base": "2026-12-09",
-    "codes": 5572,
-    "bars": 365659,
-    "bytes": 8680733,
+    "prev": "2026-12-25",
+    "codes": 5568,
+    "bars": 371227,
+    "bytes": 8791068,
     "compression": "gzip",
-    "sha256": "8c432a261f74eaa65f5ba321728d04271554d6646d800c34669d8f73aa9594cc",
-    "url": "https://raw.githubusercontent.com/zjzaq1/v3watch-kline-2026/main/kline_delta_latest.tsv.gz?v=20261225",
+    "sha256": "6ba0a2ec40a87394e7b1b83569d7e3ed4a14450dca71b0c5315f41ee9025be89",
+    "url": "https://raw.githubusercontent.com/zjzaq1/v3watch-kline-2026/main/kline_delta_latest.tsv.gz?v=20261228",
     "fileName": "kline_delta_latest.tsv.gz",
-    "appendCodes": 5483,
-    "appendBars": 65775,
-    "replaceCodes": 89,
-    "replaceBars": 299884,
+    "appendCodes": 5568,
+    "appendBars": 5568,
+    "replaceCodes": 0,
+    "replaceBars": 0,
     "format": "v3-kline-delta-1"
   },
   "validation": {
-    "prevAsOf": "2026-12-17",
-    "newRows": 5575,
+    "prevAsOf": "2026-12-25",
+    "newRows": 5568,
     "skipped": [
       {
-        "code": "301611",
+        "code": "000679",
         "reason": "non_positive_price"
       },
       {
-        "code": "600180",
+        "code": "000826",
         "reason": "non_positive_price"
       },
       {
-        "code": "603359",
+        "code": "002528",
         "reason": "non_positive_price"
       },
       {
-        "code": "688311",
+        "code": "300147",
         "reason": "non_positive_price"
       }
     ],
     "skippedCount": 4,
     "quoteDateDistribution": {
-      "2026-12-18": 5579
+      "2026-12-28": 5572
     },
     "quickCheck": "ok"
   }
