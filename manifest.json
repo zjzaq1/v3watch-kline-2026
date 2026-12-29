@@ -1,6 +1,6 @@
 {
   "schema": "v3-kline-full-1",
-  "generatedAt": "2026-12-28T18:59:52+08:00",
+  "generatedAt": "2026-12-29T18:41:50+08:00",
   "source": "tencent-snapshot-on-prev-delta",
   "adjust": "qfq",
   "volumeUnit": "shares",
@@ -17,25 +17,25 @@
     "fileName": "kline_full_20261209.db.gz"
   },
   "delta": {
-    "asof": "2026-12-28",
+    "asof": "2026-12-29",
     "base": "2026-12-09",
-    "prev": "2026-12-25",
-    "codes": 5571,
-    "bars": 371230,
-    "bytes": 8791120,
+    "prev": "2026-12-28",
+    "codes": 5572,
+    "bars": 376802,
+    "bytes": 8901326,
     "compression": "gzip",
-    "sha256": "6dd1fbcb21eacf7323de9447eea9be58503feccf8973380fa16ba8ea28fca35b",
-    "url": "https://raw.githubusercontent.com/zjzaq1/v3watch-kline-2026/main/kline_delta_latest.tsv.gz?v=20261228",
+    "sha256": "3bc6a3027a9e8d5e01e2b629239995d69f5efd18a0757b887eed85a1ee3cceeb",
+    "url": "https://raw.githubusercontent.com/zjzaq1/v3watch-kline-2026/main/kline_delta_latest.tsv.gz?v=20261229",
     "fileName": "kline_delta_latest.tsv.gz",
-    "appendCodes": 5571,
-    "appendBars": 5571,
+    "appendCodes": 5572,
+    "appendBars": 5572,
     "replaceCodes": 0,
     "replaceBars": 0,
     "format": "v3-kline-delta-1"
   },
   "validation": {
-    "prevAsOf": "2026-12-25",
-    "newRows": 5571,
+    "prevAsOf": "2026-12-28",
+    "newRows": 5572,
     "skipped": [
       {
         "code": "000656",
@@ -50,15 +50,7 @@
         "reason": "non_positive_price"
       },
       {
-        "code": "002528",
-        "reason": "non_positive_price"
-      },
-      {
         "code": "002717",
-        "reason": "non_positive_price"
-      },
-      {
-        "code": "300147",
         "reason": "non_positive_price"
       },
       {
@@ -78,6 +70,10 @@
         "reason": "non_positive_price"
       },
       {
+        "code": "688076",
+        "reason": "non_positive_price"
+      },
+      {
         "code": "688311",
         "reason": "non_positive_price"
       },
@@ -86,9 +82,9 @@
         "reason": "non_positive_price"
       }
     ],
-    "skippedCount": 12,
+    "skippedCount": 11,
     "quoteDateDistribution": {
-      "2026-12-28": 5583
+      "2026-12-29": 5583
     },
     "quickCheck": "ok"
   }
